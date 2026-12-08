@@ -2,6 +2,7 @@
 
 - 작성일: 2026-12-07 (개정 2판)
 - 상태: 방향 확정, 일부 미결정 사항은 맨 아래 참고
+- 관련 문서: [결과 웹페이지 계획](web-plan.md) (추천 결과 보기, 관심·지원 표시)
 
 ## 0. 목표와 전제
 
@@ -178,6 +179,7 @@ Step Functions
 
 - 브라우저가 필요한 에이전트 작업과 ③ AI 직접 읽기는 Playwright가 들어 있는 컨테이너로 **ECS Fargate**에서 실행한다.
 - AWS 자원은 AWS CDK(Python)로 만든다.
+- ⑥단계에서 결과 웹페이지용 JSON 파일도 만들어 S3에 올린다. 페이지 구성과 데이터 형식은 [결과 웹페이지 계획](web-plan.md)에 따로 정리했다.
 
 ## 6. 중복 제거와 신규·변경 감지
 
@@ -262,6 +264,8 @@ weights: {skills: 0.4, role: 0.25, growth: 0.15, conditions: 0.2}
 
 원티드 키 발급에 3영업일이 걸리므로 0단계 신청을 가장 먼저 한다.
 
+결과 웹페이지는 1단계부터 함께 만든다. 일정은 [결과 웹페이지 계획 9장](web-plan.md#9-단계별-일정)을 따른다.
+
 ## 11. 포트폴리오 자료
 
 개발하면서 아래 자료를 남긴다.
@@ -283,10 +287,11 @@ job-search-agents/
 │  ├─ tools/        browser.py · http.py · site_config.py · run_collector.py
 │  ├─ sources/      saramin.py · wanted.py · email_alerts.py
 │  ├─ collectors/   json_api.py · selector.py · ai_read.py
-│  ├─ pipeline/     normalize.py · dedup.py · diff.py · prefilter.py
+│  ├─ pipeline/     normalize.py · dedup.py · diff.py · prefilter.py · export_web.py
 │  ├─ store/        sqlite.py · dynamo.py
 │  ├─ notify/       (채널 결정 후)
 │  └─ handlers/     Lambda·Fargate 진입점
+├─ web/             결과 웹페이지 (web-plan.md 8장)
 ├─ config/          profile.yaml · companies.yaml · sites/*.yaml
 ├─ infra/           CDK 앱
 ├─ evals/           labeled.jsonl · run_eval.py · compare_collectors.py
